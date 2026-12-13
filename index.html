@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Lọc Link Shopee</title>
+  <title>Lọc Link Shopee & Lazada</title>
   <style>
     :root{--blue:#3e4dde;--navy:#17224d;--ink:#2c3455;--muted:#7f879f;--line:#e2e6f0;--bg:#f5f7fb;--white:#fff;--green:#129565}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 5%,#e8ebff 0,transparent 30rem),var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif}
@@ -14,7 +14,7 @@
     h1{margin:12px 0 7px;color:var(--navy);font-size:38px;line-height:1.08;letter-spacing:-.04em}.lead{margin:0 0 28px;color:var(--muted);font-size:14px}
     .grid{display:grid;grid-template-columns:1.02fr .96fr 1.02fr;gap:16px}.card,.result{padding:21px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 10px 28px #1f284d0d}
     .card{min-height:490px;display:flex;flex-direction:column}.head{display:flex;align-items:center;justify-content:space-between}.head div{display:flex;align-items:center;gap:9px}.step{color:var(--blue);font-size:10px;font-weight:850}.head h2,.result h2{margin:0;color:var(--navy);font-size:15px}
-    .help{margin:7px 0 14px;color:var(--muted);font-size:11px}.mini{padding:0;border:0;background:transparent;color:var(--blue);font-size:10px;font-weight:750;cursor:pointer}
+    .help{margin:7px 0 14px;color:var(--muted);font-size:11px}.mini{padding:4px 2px;border:0;background:transparent;color:var(--blue);font-size:10px;font-weight:750;cursor:pointer}.mini.danger{color:#c93b4b}
     textarea{width:100%;min-height:290px;padding:14px;resize:vertical;border:1px solid #dfe3ee;border-radius:9px;outline:none;background:#fbfcfe;color:#3d4563;font-size:11px;line-height:1.65}
     textarea:focus{border-color:#8e98ee;box-shadow:0 0 0 3px #3e4dde14}textarea::placeholder{color:#aab0c1}.meta{display:flex;justify-content:space-between;margin:8px 2px 12px;color:#959caf;font-size:9px}
     .btn{min-height:40px;border-radius:8px;border:0;background:var(--blue);color:#fff;font-size:11px;font-weight:750;cursor:pointer;box-shadow:0 8px 18px #3e4dde30}.btn:hover{background:#303fc3}.card>.btn{margin-top:auto}
@@ -36,16 +36,16 @@
   </style>
 </head>
 <body>
-  <header class="top"><div class="brand"><span class="logo">L</span><span>LayLink Shopee</span></div><span class="safe">Chạy trực tiếp trên thiết bị</span></header>
+  <header class="top"><div class="brand"><span class="logo">L</span><span>LayLink Shopee &amp; Lazada</span></div><span class="safe">Chạy trực tiếp trên thiết bị</span></header>
   <main>
     <span class="eyebrow">CÔNG CỤ MIỄN PHÍ</span>
-    <h1>Lọc &amp; thay link Shopee hàng loạt</h1>
+    <h1>Lọc &amp; thay link Shopee, Lazada hàng loạt</h1>
     <p class="lead">Dán bài deal, lọc link và thay bằng link affiliate mới theo đúng thứ tự.</p>
     <section class="grid">
       <article class="card">
-        <div class="head"><div><span class="step">01</span><h2>Văn bản gốc</h2></div><button class="mini" onclick="pasteTo('source')">Dán clipboard</button></div>
+        <div class="head"><div><span class="step">01</span><h2>Văn bản gốc</h2></div><button type="button" class="mini" onclick="pasteTo('source')">Dán clipboard</button></div>
         <p class="help">Dán nguyên bài viết có các link cần thay.</p>
-        <textarea id="source" placeholder="🎀 MÃ SHOPEE HOT&#10;&#10;25% toàn sàn max 250K&#10;https://s.shopee.vn/..."></textarea>
+        <textarea id="source" placeholder="🎀 MÃ SHOPEE / LAZADA HOT&#10;&#10;25% toàn sàn max 250K&#10;https://s.shopee.vn/...&#10;https://s.lazada.vn/..."></textarea>
         <div class="meta"><span id="chars">0 ký tự</span><span id="detected">0 link phát hiện</span></div>
         <button class="btn" onclick="filterLinks()">Lọc link</button>
       </article>
@@ -57,11 +57,11 @@
         <div class="btn-row"><button class="secondary" onclick="copyValue(filteredLinks.join('\n'),'Đã sao chép danh sách link')">Sao chép hết</button><button id="autoBtn" class="auto-btn" onclick="toggleAutoConvert()">⚡ Đổi hết (Extension)</button></div>
       </article>
       <article class="card new">
-        <div class="head"><div><span class="step">03</span><h2>Link Affiliate mới</h2></div><button class="mini" onclick="pasteTo('newLinks')">Dán clipboard</button></div>
+        <div class="head"><div><span class="step">03</span><h2>Link Affiliate mới</h2></div><div><button id="pasteNewBtn" type="button" class="mini" onclick="pasteTo('newLinks')">Dán clipboard</button><button type="button" class="mini danger" onclick="clearField('newLinks')">Xóa</button></div></div>
         <p class="help">Mỗi dòng một link, theo đúng thứ tự bên trái.</p>
-        <textarea id="newLinks" placeholder="https://s.shopee.vn/link-moi-1&#10;https://s.shopee.vn/link-moi-2"></textarea>
+        <textarea id="newLinks" placeholder="https://s.shopee.vn/link-moi-1&#10;https://s.lazada.vn/s.link-moi-2"></textarea>
         <div class="match"><span id="newCount">0 link mới</span><span id="needed">Đang chờ link gốc</span></div>
-        <div class="options compact"><label><input id="keepParams" type="checkbox" checked>Giữ tham số</label><label><input id="force" type="checkbox">Force</label><label><input id="onlyShopee" type="checkbox" checked onchange="filterLinks(false)">Chỉ Shopee</label></div>
+        <div class="options compact"><label><input id="keepParams" type="checkbox" checked>Giữ tham số</label><label><input id="force" type="checkbox">Force</label><label><input id="onlyShopee" type="checkbox" checked onchange="filterLinks(false)">Shopee &amp; Lazada</label></div>
         <button class="btn" onclick="replaceAll()">Thay thế ngay →</button>
       </article>
     </section>
@@ -69,7 +69,7 @@
       <div class="result-head"><div><h2>Kết quả cuối cùng</h2><p>Bật "Chuẩn hóa bài đăng" để định dạng lại theo chuẩn hiển thị điện thoại.</p></div><div class="result-actions"><label class="fmt-toggle"><input id="fmtPost" type="checkbox" onchange="toggleFmt()">Chuẩn hóa bài đăng</label><button class="copy" onclick="copyValue(el('result').value,'Đã sao chép kết quả')">Sao chép kết quả</button></div></div>
       <textarea id="result" placeholder="Kết quả sau khi thay link sẽ xuất hiện ở đây..."></textarea>
     </section>
-    <footer><strong>LayLink Shopee</strong><span>Không tải dữ liệu lên máy chủ</span></footer>
+    <footer><strong>LayLink Shopee &amp; Lazada</strong><span>Không tải dữ liệu lên máy chủ</span></footer>
   </main>
   <div id="toast" class="toast"></div>
   <script>
@@ -77,28 +77,41 @@
     let rawLinks=[],filteredLinks=[];
     const el=id=>document.getElementById(id);
     const clean=u=>u.replace(/[),.;!?]+$/,'');
+    function isShopeeUrl(x){try{const h=new URL(x).hostname.toLowerCase();return h==='shopee.vn'||h.endsWith('.shopee.vn')||h==='shope.ee'||h.endsWith('.shope.ee')||h==='shp.ee'||h.endsWith('.shp.ee')}catch{return false}}
+    function isLazadaUrl(x){try{const h=new URL(x).hostname.toLowerCase();return h!=='adsense.lazada.vn'&&(h==='lazada.vn'||h.endsWith('.lazada.vn'))}catch{return false}}
+    const isSupportedUrl=x=>isShopeeUrl(x)||isLazadaUrl(x);
     function extract(text){
       const all=(text.match(URL_RE)||[]).map(clean);
       if(!el('onlyShopee').checked)return all;
-      return all.filter(x=>{try{const h=new URL(x).hostname.toLowerCase();return h==='shopee.vn'||h.endsWith('.shopee.vn')||h==='shope.ee'||h.endsWith('.shope.ee')||h==='shp.ee'||h.endsWith('.shp.ee')}catch{return false}});
+      return all.filter(isSupportedUrl);
     }
     function toast(text,bad=false){const t=el('toast');t.textContent=text;t.className='toast'+(bad?' bad':'');t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3000)}
-    function refreshMeta(){rawLinks=extract(el('source').value);el('chars').textContent=el('source').value.length.toLocaleString('vi-VN')+' ký tự';el('detected').textContent=rawLinks.length+' link phát hiện';const n=extract(el('newLinks').value).length;el('newCount').textContent=n+' link mới';el('needed').textContent=filteredLinks.length?(n===filteredLinks.length?'✓ Khớp số lượng':'Cần '+filteredLinks.length+' link'):'Đang chờ link gốc';el('needed').className=n===filteredLinks.length&&n?'ok':''}
-    function filterLinks(notify=true){rawLinks=extract(el('source').value);filteredLinks=el('dedupe').checked?[...new Set(rawLinks)]:rawLinks.slice();renderFiltered();refreshMeta();if(notify)toast(filteredLinks.length?'Đã lọc '+filteredLinks.length+' link':'Không tìm thấy link Shopee',!filteredLinks.length)}
+    function refreshMeta(){
+      rawLinks=extract(el('source').value);
+      el('chars').textContent=el('source').value.length.toLocaleString('vi-VN')+' ký tự';
+      el('detected').textContent=rawLinks.length+' link phát hiện';
+      const n=extract(el('newLinks').value).length,need=filteredLinks.length;
+      el('newCount').textContent=n+' link mới';
+      el('needed').textContent=!need?'Đang chờ link gốc':(!n?`Cần ${need} link`:(n===need?`✓ Khớp số lượng (${n}/${need})`:(n<need?`Thiếu ${need-n} link (${n}/${need})`:`Dư ${n-need} link (${n}/${need})`)));
+      el('needed').className=n===need&&n?'ok':'';
+      const pb=el('pasteNewBtn');
+      if(pb)pb.textContent=el('newLinks').value.trim()?'+ Dán thêm':'Dán clipboard';
+    }
+    function filterLinks(notify=true){rawLinks=extract(el('source').value);filteredLinks=el('dedupe').checked?[...new Set(rawLinks)]:rawLinks.slice();renderFiltered();refreshMeta();if(notify)toast(filteredLinks.length?'Đã lọc '+filteredLinks.length+' link':'Không tìm thấy link Shopee / Lazada',!filteredLinks.length)}
     function renderFiltered(){const box=el('filtered');el('count').textContent=filteredLinks.length+' link';if(!filteredLinks.length){box.className='links empty';box.innerHTML='Chưa có link nào<br>Link sau khi lọc sẽ xuất hiện ở đây';return}if(!el('groups').checked){box.className='links';box.textContent=filteredLinks.join('\n');return}box.className='links grouped';box.innerHTML='';for(let i=0;i<filteredLinks.length;i+=5){const chunk=filteredLinks.slice(i,i+5),idx=Math.floor(i/5)+1,card=document.createElement('div'),head=document.createElement('div'),label=document.createElement('span'),btn=document.createElement('button'),body=document.createElement('div');card.className='link-group';head.className='group-head';label.className='group-label';label.textContent=`Cụm ${idx} (${i+1}–${i+chunk.length})`;btn.type='button';btn.className='group-copy';btn.textContent='Copy';btn.onclick=()=>copyGroup(chunk,idx,card,btn);head.append(label,btn);body.className='group-body';body.textContent=chunk.join('\n');card.append(head,body);box.appendChild(card)}}
     async function copyGroup(chunk,idx,card,btn){await copyValue(chunk.join('\n'),`Đã sao chép cụm ${idx} (${chunk.length} link)`);card.classList.add('copied');btn.textContent='✓ Đã copy'}
-    function strip(u){try{const x=new URL(u),h=x.hostname.toLowerCase();return(h==='s.shopee.vn'||h==='shope.ee'||h==='shp.ee')?u:x.origin+x.pathname}catch{return u}}
+    function strip(u){try{const x=new URL(u),h=x.hostname.toLowerCase();return/^(?:(?:s|spf|sv|sl|shp)\.shopee\.vn|(?:[a-z]{2}\.)?shp\.ee|shope\.ee|(?:s|c)\.lazada\.vn)$/i.test(h)?u:x.origin+x.pathname}catch{return u}}
     function replaceAll(){filterLinks(false);let newer=extract(el('newLinks').value);if(!el('keepParams').checked)newer=newer.map(strip);if(!filteredLinks.length)return toast('Chưa có link gốc để thay',true);if(!newer.length)return toast('Hãy dán danh sách link mới',true);if(!el('force').checked&&newer.length!==filteredLinks.length)return toast('Cần '+filteredLinks.length+' link mới nhưng hiện có '+newer.length,true);
       let out=el('source').value;
       if(el('dedupe').checked){const map=new Map(filteredLinks.map((x,i)=>[x,newer[i]]));out=out.replace(URL_RE,m=>{const c=clean(m),s=m.slice(c.length);return(map.get(c)||c)+s})}
-      else{let i=0;out=out.replace(URL_RE,m=>{const c=clean(m),s=m.slice(c.length),n=newer[i];if(n){i++;return n+s}return el('force').checked?(newer.at(-1)||c)+s:m})}
+      else{let i=0;out=out.replace(URL_RE,m=>{const c=clean(m),s=m.slice(c.length);if(el('onlyShopee').checked&&!isSupportedUrl(c))return m;const n=newer[i];if(n){i++;return n+s}return el('force').checked?(newer.at(-1)||c)+s:m})}
       lastRaw=out;renderResult();toast('Đã thay link theo đúng thứ tự')}
     // Chuẩn hóa bài đăng di động (chạy theo quy tắc, không dùng AI)
     let lastRaw='';
     const BANNED=[/đại tiệc/giu,/cực hời húp lẹ cả nhà ơi/giu,/(^|\s)cụm(?=\s|$)/giu];
     const LEAD=/^(?:[\s\p{Extended_Pictographic}\uFE0F\u200d►✿➥▪▫•◆■★☆✓✔→*+\-]|\d{1,2}[.)](?=\s))+/u;
     const CODE_STOP=/^(FREESHIP|EXTRA|XTRA|SHOPEE|LAZADA|LIVE|VIDEO|HOAN|GIAM|SALE|DEAL|LINK)$/;
-    function cleanUrl(u){try{const x=new URL(u);if(/^(s\.shopee\.vn|shp\.ee|shope\.ee|s\.lazada\.vn)$/i.test(x.hostname))return x.origin+x.pathname;[...x.searchParams.keys()].forEach(k=>{if(/^(utm_|sp_atk|aff_|smtt)/i.test(k))x.searchParams.delete(k)});return x.toString()}catch{return u}}
+    function cleanUrl(u){try{const x=new URL(u),h=x.hostname.toLowerCase();if(/^((?:s|spf|sv|sl|shp)\.shopee\.vn|(?:[a-z]{2}\.)?shp\.ee|shope\.ee)$/i.test(h))return x.origin+x.pathname;[...x.searchParams.keys()].forEach(k=>{if(/^(utm_|sp_atk|aff_|smtt|exlaz|laz_token|laz_share_info|laz_trackid|dsource|dauto|dfrom|from_share_link|spm)/i.test(k))x.searchParams.delete(k)});return x.toString()}catch{return u}}
     function codes(s){return s.replace(/((?:mã|code|nhập|voucher)\s*:?\s*)([A-Za-z0-9]{4,20})(?![\w`])/giu,(m,p,c)=>/^[A-Z0-9]+$/.test(c)&&/[A-Z]/.test(c)&&!CODE_STOP.test(c)?p+'`'+c+'`':m).replace(/(^|[^\w`])((?:AFF|KINH|GONG|SINHNHAT)[A-Z0-9]{2,})(?![\w`])/g,'$1`$2`')}
     function emph(s){return s.split(/(`[^`]*`)/).map((p,i)=>i%2?p:p.replace(/(^|[^\p{L}\d*])(\d+(?:[.,]\d+)?(?:K|Đ|%|TR)(?:\/\d+(?:[.,]\d+)?(?:K|Đ|%|TR))?)(?![\p{L}\d])/giu,'$1**$2**').replace(/(^|[^\p{L}\d*])(\d{1,2}H(?:\d{2})?)(?![\p{L}\d])/giu,'$1**$2**')).join('')}
     function isCaps(t){const l=t.replace(/[^\p{L}]/gu,'');return l.length>=4&&t.length<=70&&l.replace(/[^\p{Lu}]/gu,'').length/l.length>.7}
@@ -118,7 +131,7 @@
         blocks.push(cur={t:'item',text,links:[]});
       }
       let title=blocks.find(b=>b.t==='title');
-      if(!title){const times=[...new Set(blocks.filter(b=>b.t==='head').flatMap(b=>b.text.match(/\d{1,2}H\b/gi)||[]).map(s=>s.toUpperCase()))];const shopee=blocks.some(b=>(b.links||[]).some(u=>/shopee|shp\.ee|shope\.ee/i.test(u)));title={text:'Tổng hợp deal'+(shopee?' Shopee':'')+(times.length?' '+times.join(' - '):' hôm nay')}}
+      if(!title){const times=[...new Set(blocks.filter(b=>b.t==='head').flatMap(b=>b.text.match(/\d{1,2}H\b/gi)||[]).map(s=>s.toUpperCase()))];const links=blocks.flatMap(b=>b.links||[]);const hasShopee=links.some(isShopeeUrl),hasLazada=links.some(isLazadaUrl);const plat=hasShopee&&hasLazada?' Shopee & Lazada':(hasLazada?' Lazada':(hasShopee?' Shopee':''));title={text:'Tổng hợp deal'+plat+(times.length?' '+times.join(' - '):' hôm nay')}}
       const out=['🔥 **'+codes(title.text)+'**'];let started=false;
       for(const b of blocks){
         if(b===title)continue;
@@ -133,11 +146,40 @@
     function toggleFmt(){try{localStorage.setItem('laylinkFmt',el('fmtPost').checked?'1':'0')}catch{}renderResult()}
     try{el('fmtPost').checked=localStorage.getItem('laylinkFmt')!=='0'}catch{el('fmtPost').checked=true}
     async function copyValue(value,msg){if(!value)return toast('Chưa có nội dung để sao chép',true);try{await navigator.clipboard.writeText(value);toast(msg)}catch{const t=document.createElement('textarea');t.value=value;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast(msg)}}
-    async function pasteTo(id){try{el(id).value=await navigator.clipboard.readText();id==='source'?filterLinks(false):refreshMeta()}catch{toast('Hãy bấm Ctrl + V để dán nội dung',true)}}
+    async function pasteTo(id){
+      try{
+        const raw=await navigator.clipboard.readText();
+        const clip=(raw||'').trim();
+        if(!clip)return toast('Clipboard đang trống',true);
+        const field=el(id);
+        if(id==='newLinks'){
+          const clipLinks=extract(clip);
+          const chunk=clipLinks.length?clipLinks.join('\n'):clip;
+          const prev=field.value.trim();
+          field.value=prev?prev+'\n'+chunk:chunk;
+          field.scrollTop=field.scrollHeight;
+          refreshMeta();
+          const total=extract(field.value).length;
+          const added=clipLinks.length||chunk.split(/\r?\n/).filter(Boolean).length;
+          const suffix=filteredLinks.length?` (${total}/${filteredLinks.length})`:` (tổng ${total})`;
+          toast((prev?`Đã nối thêm ${added} link`:`Đã dán ${added} link mới`)+suffix);
+          return;
+        }
+        field.value=raw;
+        filterLinks(false);
+      }catch{
+        toast('Trình duyệt chặn clipboard — hãy chạm vào ô rồi chọn Dán',true);
+      }
+    }
+    function clearField(id){
+      el(id).value='';
+      id==='source'?filterLinks(false):refreshMeta();
+      toast(id==='newLinks'?'Đã xóa danh sách link mới':'Đã xóa văn bản gốc');
+    }
     let extReady=false,autoRunning=false;
     function setAutoUI(running,label){autoRunning=running;const b=el('autoBtn');b.className='auto-btn'+(running?' running':'');b.textContent=label||(running?'Dừng đổi link':'⚡ Đổi hết (Extension)')}
     function markGroupDone(idx){const cards=el('filtered').querySelectorAll('.link-group');const c=cards[idx-1];if(c){c.classList.add('copied');const b=c.querySelector('.group-copy');if(b)b.textContent='✓ Đã đổi'}}
-    function toggleAutoConvert(){if(autoRunning){window.postMessage({source:'LAYLINK_PAGE',type:'LAYLINK_CANCEL_CONVERT'},'*');setAutoUI(false);return}filterLinks(false);if(!filteredLinks.length)return toast('Chưa có link để đổi',true);if(!extReady){window.postMessage({source:'LAYLINK_PAGE',type:'LAYLINK_PING'},'*');return toast('Chưa kết nối Extension. Hãy tải thư mục shopee-aff-extension và bật "Cho phép truy cập URL tệp"',true)}el('newLinks').value='';refreshMeta();setAutoUI(true,'Đang mở Shopee...');window.postMessage({source:'LAYLINK_PAGE',type:'LAYLINK_START_CONVERT',links:filteredLinks.slice(),delayMs:1500},'*')}
+    function toggleAutoConvert(){if(autoRunning){window.postMessage({source:'LAYLINK_PAGE',type:'LAYLINK_CANCEL_CONVERT'},'*');setAutoUI(false);return}filterLinks(false);if(!filteredLinks.length)return toast('Chưa có link để đổi',true);if(!extReady){window.postMessage({source:'LAYLINK_PAGE',type:'LAYLINK_PING'},'*');return toast('Chưa kết nối Extension. Hãy tải thư mục shopee-aff-extension và bật "Cho phép truy cập URL tệp"',true)}el('newLinks').value='';refreshMeta();setAutoUI(true,'Đang đổi link...');window.postMessage({source:'LAYLINK_PAGE',type:'LAYLINK_START_CONVERT',links:filteredLinks.slice(),delayMs:1500},'*')}
     window.addEventListener('message',e=>{if(e.source!==window||!e.data||e.data.source!=='LAYLINK_EXT')return;const m=e.data;if(m.type==='LAYLINK_EXT_READY'){extReady=true;el('extStatus').textContent='✓ Extension sẵn sàng';el('extStatus').className='ext-status on';return}if(m.type==='LAYLINK_PROGRESS'){setAutoUI(true,`Đổi ${m.currentBatch}/${m.totalBatches} (Dừng)`);return}if(m.type==='LAYLINK_BATCH_DONE'){el('newLinks').value=(m.results||[]).join('\n');refreshMeta();markGroupDone(m.batchIdx);setAutoUI(true,`Đang đổi ${m.batchIdx}/${m.totalBatches} (Dừng)`);return}if(m.type==='LAYLINK_DONE'){el('newLinks').value=(m.results||[]).join('\n');refreshMeta();setAutoUI(false);replaceAll();toast(`Hoàn tất! Đã đổi ${m.results.length} link và thay vào kết quả`);return}if(m.type==='LAYLINK_ERROR'){if(m.results&&m.results.length){el('newLinks').value=m.results.join('\n');refreshMeta()}setAutoUI(false);toast(m.message||'Lỗi khi đổi link tự động',true)}});
     window.postMessage({source:'LAYLINK_PAGE',type:'LAYLINK_PING'},'*');
     el('source').addEventListener('input',refreshMeta);el('newLinks').addEventListener('input',refreshMeta);refreshMeta();
